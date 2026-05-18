@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel – SnackBites</title>
+    <link rel="stylesheet" href="admin.css">
+    <style>
+        .stock-control {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin: 5px 0;
+            font-size: 0.88em;
+        }
+        .stock-control .flavor-label {
+            min-width: 110px;
+        }
+        .stock-badge {
+            border-radius: 12px;
+            padding: 1px 10px;
+            font-weight: bold;
+            min-width: 60px;
+            text-align: center;
+            font-size: 0.9em;
+        }
+        .stock-badge.ada    { background:#d4edda; color:#28a745; }
+        .stock-badge.habis  { background:#f8d7da; color:#dc3545; }
+        .btn-stock-minus {
+            background:#ff6b6b; color:white; border:none;
+            width:28px; height:28px; border-radius:50%;
+            font-size:1.1em; cursor:pointer; line-height:1;
+        }
+        .btn-stock-plus {
+            background:#28a745; color:white; border:none;
+            width:28px; height:28px; border-radius:50%;
+            font-size:1.1em; cursor:pointer; line-height:1;
+        }
+        .btn-stock-save {
+            background:#007bff; color:white; border:none;
+            padding:3px 10px; border-radius:6px;
+            cursor:pointer; font-size:0.82em;
+        }
+        .stock-input {
+            width:60px; padding:3px 6px;
+            border:1px solid #ccc; border-radius:6px;
+            text-align:center;
+        }
+        .payment-badge {
+            display:inline-block;
+            padding:3px 12px; border-radius:20px;
+            font-size:0.85em; font-weight:bold;
+        }
+        .payment-badge.sudah { background:#d4edda; color:#28a745; border:1px solid #28a745; }
+        .payment-badge.belum { background:#f8d7da; color:#dc3545; border:1px solid #dc3545; }
+        .btn-toggle-paid {
+            border:none; padding:4px 12px;
+            border-radius:8px; cursor:pointer; font-size:0.82em; color:white;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===================== LOGIN ===================== -->
+    <div id="loginSection" class="admin-login">
+        <h1>🔐 Admin Panel</h1>
+        <input type="password" id="adminPassword" placeholder="Masukkan password admin">
+        <button onclick="login()">Masuk</button>
+        <p id="loginError" style="color:#ff6b6b; display:none;">Password salah!</p>
+    </div>
+
+    <!-- ================= DASHBOARD ==================== -->
+    <div id="adminDashboard" class="admin-dashboard" style="display:none;">
+        <header>
+            <h1>🍪 SnackBites Admin</h1>
+            <button onclick="logout()">Logout</button>
+        </header>
+
+        <!-- PESANAN -->
+        <section class="admin-section">
+            <h2>📋 Daftar Pesanan Masuk</h2>
+            <!--
+                STATUS PEMBAYARAN:
+                - ❌ Belum Bayar  → ditampilkan secara default saat pesanan baru masuk
+                - ✅ Sudah Bayar  → admin klik tombol "Tandai Sudah Bayar" setelah
+                                    konfirmasi transfer/pembayaran dari pembeli
+                - Admin harus cek bukti transfer dulu sebelum klik tombol tersebut
+            -->
+            <div id="orderList"></div>
+        </section>
+
+        <!-- TESTIMONI -->
+        <section class="admin-section">
+            <h2>⭐ Kelola Testimoni</h2>
+            <div id="testimoniList"><p style="color:#aaa;">Memuat...</p></div>
+        </section>
+
+        <!-- PRODUK -->
+        <section class="admin-section">
+            <h2>🍩 Kelola Produk</h2>
+            <div id="productList"></div>
+
+            <h3>Tambah Produk Baru</h3>
+            <form id="addProductForm">
+                <input type="text" id="newName"     placeholder="Nama produk" required>
+                <input type="text" id="newCategory" placeholder="Kategori (cookies, cupcake, dll)" required>
+                <input type="text" id="newImage"    placeholder="URL gambar utama" required>
+                <input type="text" id="newBadge"    placeholder="Badge (kosongkan jika tidak ada)">
+
+                <fieldset>
+                    <legend>Rasa, Harga & Stok (minimal 1)</legend>
+                    <div id="flavorInputs">
+                        <div class="flavor-row">
+                            <input type="text"   class="flavorName"  placeholder="Nama rasa"      required>
+                            <input type="number" class="flavorPrice" placeholder="Harga"           required min="0">
+                            <input type="text"   class="flavorImg"   placeholder="URL gambar rasa" required>
+                            <input type="number" class="flavorStock" placeholder="Stok awal" min="0" value="0">
+                        </div>
+                    </div>
+                    <button type="button" onclick="addFlavorInput()">+ Tambah Rasa</button>
+                </fieldset>
+
+                <button type="submit">Simpan Produk</button>
+            </form>
+        </section>
+    </div>
+
+    <script src="admin.js?v=6"></script>
+</body>
+</html>
